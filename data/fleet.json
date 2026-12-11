@@ -1,0 +1,68 @@
+{
+  "N123AB": {
+    "type": "Cessna 172S Skyhawk",
+    "operator": "Bay Area Flight Training",
+    "base": "KPAO",
+    "airworthiness": {
+      "status": "airworthy",
+      "annual_due": "2027-03-14",
+      "hundred_hour_due_hobbs": 4288.0,
+      "hobbs": 4213.4,
+      "tach": 3980.1
+    },
+    "fuel": { "left_gal": 18.5, "right_gal": 17.0, "minimum_required_gal": 24.0 },
+    "open_discrepancies": [],
+    "mel_deferrals": [
+      {
+        "ref": "MEL-33-41",
+        "description": "Landing light inoperative",
+        "dispatch_condition": "Day VFR only, no night operations until repaired",
+        "expires": "2027-01-20"
+      }
+    ],
+    "oil_quarts": 7.2,
+    "notes": "Left mag dropped 75 RPM on last run-up; monitor."
+  },
+  "N456CD": {
+    "type": "Cirrus SR20",
+    "operator": "Bay Area Flight Training",
+    "base": "KPAO",
+    "airworthiness": {
+      "status": "airworthy",
+      "annual_due": "2027-06-02",
+      "hundred_hour_due_hobbs": 2100.0,
+      "hobbs": 2044.8,
+      "tach": 1901.0
+    },
+    "fuel": { "left_gal": 24.0, "right_gal": 24.5, "minimum_required_gal": 30.0 },
+    "open_discrepancies": [
+      {
+        "id": "D-2291",
+        "title": "Pitot heat inoperative",
+        "status": "open",
+        "severity": "grounding",
+        "opened": "2026-12-05"
+      }
+    ],
+    "mel_deferrals": [],
+    "oil_quarts": 6.0,
+    "notes": "Grounded pending pitot heat repair."
+  },
+  "N789EF": {
+    "type": "Piper PA-28-181 Archer",
+    "operator": "Bay Area Flight Training",
+    "base": "KPAO",
+    "airworthiness": {
+      "status": "airworthy",
+      "annual_due": "2027-01-09",
+      "hundred_hour_due_hobbs": 5010.0,
+      "hobbs": 4962.2,
+      "tach": 4712.4
+    },
+    "fuel": { "left_gal": 21.0, "right_gal": 20.0, "minimum_required_gal": 24.0 },
+    "open_discrepancies": [],
+    "mel_deferrals": [],
+    "oil_quarts": 6.8,
+    "notes": "Annual inspection due within 30 days."
+  }
+}

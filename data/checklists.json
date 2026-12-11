@@ -1,0 +1,71 @@
+{
+  "preflight": {
+    "name": "Preflight walk-around",
+    "items": [
+      {
+        "id": "documents",
+        "section": "Cabin",
+        "prompt": "Are the airworthiness certificate, registration, and operating limitations on board?",
+        "criticality": "critical",
+        "readback": true,
+        "ata": "00-00-00"
+      },
+      {
+        "id": "fuel_sump",
+        "section": "Fuel",
+        "prompt": "Did you sump both tanks, and is the fuel clear of water and sediment?",
+        "criticality": "critical",
+        "readback": true,
+        "ata": "28-00-00"
+      },
+      {
+        "id": "fuel_quantity",
+        "section": "Fuel",
+        "prompt": "Are both gauges above your required fuel for the flight?",
+        "criticality": "critical",
+        "readback": true,
+        "ata": "28-00-00"
+      },
+      {
+        "id": "oil",
+        "section": "Engine",
+        "prompt": "Check the oil: is it between six and eight quarts?",
+        "criticality": "standard",
+        "readback": false,
+        "ata": "79-20-00"
+      },
+      {
+        "id": "control_surfaces",
+        "section": "Wings and tail",
+        "prompt": "Move the ailerons, elevator, and rudder. Any binding or damage?",
+        "criticality": "critical",
+        "readback": true,
+        "ata": "27-00-00"
+      },
+      {
+        "id": "lights",
+        "section": "Exterior",
+        "prompt": "Walk the lights: nav, strobe, and landing light, any of them out?",
+        "criticality": "standard",
+        "readback": false,
+        "ata": "33-41-00"
+      },
+      {
+        "id": "tires",
+        "section": "Landing gear",
+        "prompt": "Are the tires and brakes in good condition, with no bald spots or leaks?",
+        "criticality": "standard",
+        "readback": false,
+        "ata": "32-00-00"
+      },
+      {
+        "id": "static_ports",
+        "section": "Fuselage",
+        "prompt": "Are the static ports clear and the pitot cover removed?",
+        "criticality": "critical",
+        "readback": true,
+        "ata": "34-10-00"
+      }
+    ]
+  }
+}

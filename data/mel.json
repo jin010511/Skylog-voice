@@ -1,0 +1,56 @@
+[
+  {
+    "ref": "MEL-33-41",
+    "ata": "33-41-00",
+    "item": "Landing light",
+    "category": "C",
+    "max_deferral_days": 10,
+    "dispatch_condition": "Day VFR only. No night operations until repaired.",
+    "keywords": ["landing light", "landing lamp", "taxi light", "light out", "33-41"]
+  },
+  {
+    "ref": "MEL-34-11",
+    "ata": "34-11-00",
+    "item": "Pitot heat",
+    "category": "B",
+    "max_deferral_days": 3,
+    "dispatch_condition": "VFR only, no known or forecast icing, and alternate static source verified. IFR prohibited.",
+    "keywords": ["pitot heat", "pitot", "34-11"]
+  },
+  {
+    "ref": "MEL-24-30",
+    "ata": "24-30-00",
+    "item": "Standby alternator",
+    "category": "B",
+    "max_deferral_days": 3,
+    "dispatch_condition": "Day VFR only. Battery must show at least 24 volts before departure.",
+    "keywords": ["alternator", "standby alternator", "charging", "24-30"]
+  },
+  {
+    "ref": "MEL-23-11",
+    "ata": "23-11-00",
+    "item": "VHF COM radio 2",
+    "category": "C",
+    "max_deferral_days": 10,
+    "dispatch_condition": "VFR only, within radio coverage of a primary frequency, COM 1 verified operative.",
+    "keywords": ["radio", "com two", "com 2", "vhf", "23-11"]
+  },
+  {
+    "ref": "MEL-32-41",
+    "ata": "32-41-00",
+    "item": "Brake wear indicator",
+    "category": "A",
+    "max_deferral_days": 0,
+    "dispatch_condition": "No dispatch. Category A items must be repaired before further flight.",
+    "keywords": ["brake", "brake wear", "pads", "32-41"]
+  },
+  {
+    "ref": "MEL-25-10",
+    "ata": "25-10-00",
+    "item": "Passenger seat back",
+    "category": "C",
+    "max_deferral_days": 10,
+    "dispatch_condition": "Seat must be placarded inoperative and the seat may not be occupied.",
+    "keywords": ["seat", "seat back", "25-10"]
+  }
+]

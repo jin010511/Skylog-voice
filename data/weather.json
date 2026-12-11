@@ -1,0 +1,35 @@
+{
+  "KPAO": {
+    "station": "KPAO",
+    "name": "Palo Alto Municipal",
+    "observed": "2026-12-11T11:50:00Z",
+    "flight_category": "VFR",
+    "summary": "Wind calm, visibility ten miles, few clouds at four thousand five hundred, temperature twelve, dew point eight, altimeter three zero one two.",
+    "ceiling_ft": 4500,
+    "visibility_sm": 10,
+    "wind_kt": 3,
+    "icing": false
+  },
+  "KSQL": {
+    "station": "KSQL",
+    "name": "San Carlos",
+    "observed": "2026-12-11T11:55:00Z",
+    "flight_category": "MVFR",
+    "summary": "Wind two seven zero at eight, visibility five miles in mist, ceiling two thousand two hundred overcast, altimeter three zero one zero.",
+    "ceiling_ft": 2200,
+    "visibility_sm": 5,
+    "wind_kt": 8,
+    "icing": false
+  },
+  "KRHV": {
+    "station": "KRHV",
+    "name": "Reid-Hillview",
+    "observed": "2026-12-11T11:50:00Z",
+    "flight_category": "VFR",
+    "summary": "Wind three three zero at five, visibility ten miles, sky clear, altimeter three zero one three.",
+    "ceiling_ft": 12000,
+    "visibility_sm": 10,
+    "wind_kt": 5,
+    "icing": false
+  }
+}
