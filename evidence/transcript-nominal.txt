@@ -1,0 +1,16 @@
+
+caller: This is N one two three alpha bravo, I need a preflight.
+  agent: N123AB, Cessna 172S Skyhawk.Airworthiness status is current, annual due 2027-03-14.Fuel is 35.5 gallons against a 24 gallon minimum.One deferred item on the MEL: Landing light inoperative, Day VFR only, no night operations until repaired.Let's run the preflight walk-around.Answer out loud, and I'll read back anything critical.Cabin.Are the airworthiness certificate, registration, and operating limitations on board?Say confirm with the item name when it's good. 
+
+caller: Confirm documents, all three are on board.
+  agent: Fuel.Did you sump both tanks, and is the fuel clear of water and sediment?Say confirm with the item name when it's good. 
+
+caller: Confirm fuel sump, both tanks clear, no water.
+  agent: Fuel.Are both gauges above your required fuel for the flight?Say confirm with the item name when it's good. 
+
+caller: No, it's fine.
+  agent: Preflight is done.I filed D-1 as a draft for the duty mechanic.This aircraft is not released - do not dispatch.Operations has the summary by text.Nothing here is a maintenance sign-off.Fly safe. 
+
+caller: Confirm fuel sump, both tanks clear, no water.
+
+handoff: {"reason": "maintenance_escalation", "transfer": true, "tail": "N123AB", "discrepancies": [1], "blocked": true, "closing": "Log entry saved as a draft for the duty mechanic. Fly safe."}

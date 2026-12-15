@@ -9,6 +9,8 @@ from typing import Any
 from fastapi import FastAPI, Request, Response, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse, JSONResponse
 
+from .landing_page import _landing_page
+
 from .calls import place_outbound_call
 from .config import Settings
 from .llm.factory import build_backend
@@ -170,24 +172,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get("/", response_class=HTMLResponse)
     async def index():
-        return HTMLResponse(_landing_page(settings))
+        try:
+            recent = store.list_calls(6)
+        except Exception:  # a landing page must never 500 because of the audit trail
+            recent = []
+        return HTMLResponse(_landing_page(settings, recent))
 
     return app
-
-
-def _landing_page(settings: Settings) -> str:
-    number = settings.twilio_from_number or "(Twilio number not configured)"
-    return f"""<!doctype html>
-<html><head><meta charset="utf-8"><title>{settings.app_name}</title>
-<style>body{{font-family:system-ui;margin:3rem;max-width:44rem;line-height:1.5}}
-code{{background:#f4f4f5;padding:.15rem .35rem;border-radius:4px}}</style></head>
-<body>
-<h1>{settings.app_name}</h1>
-<p>Hands-free preflight and discrepancy line for a flight school.</p>
-<p><strong>Call:</strong> {number}</p>
-<p>Judges: use <code>POST /call</code> with <code>{{"to": "+1415..."}}</code> and we dial you.</p>
-<p>Run the simulated call locally: <code>python tools/simulate_call.py</code></p>
-</body></html>"""
 
 
 app = create_app()

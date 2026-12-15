@@ -63,6 +63,24 @@ def test_parse_negated_bad_news():
     assert parse_verdict("no leaks") == "pass"
 
 
+def test_parse_contradictory_answer_is_asked_again():
+    # "no" + a positive word is ambiguous: asking beats guessing in either direction.
+    assert parse_verdict("No, tires look good") == "unclear"
+    assert parse_verdict("no, it's fine") == "unclear"
+    assert parse_verdict("Nope, all good up front") == "unclear"
+
+
+def test_contradiction_with_a_defect_stays_a_failure():
+    assert parse_verdict("no, it's cracked") == "fail"
+    assert parse_verdict("No, I found water in the left sump") == "fail"
+    assert parse_verdict("no, the landing light is out") == "fail"
+
+
+def test_bare_no_is_a_failure():
+    assert parse_verdict("no") == "fail"
+    assert parse_verdict("nope") == "fail"
+
+
 def test_parse_unable():
     assert parse_verdict("I'm unable to check that") == "unable"
 
@@ -144,3 +162,33 @@ def test_policy_starts_checklist_after_brief():
     deltas = PolicyBackend().decide("go", ctx)
     assert any(getattr(d, "name", "") == "start_checklist" for d in deltas)
     assert any("Cessna 172S" in getattr(d, "text", "") for d in deltas)
+
+
+def test_policy_asks_again_instead_of_recording_a_contradiction():
+    from app.agent.checklist import Checklist, ChecklistItem
+    from app.llm.base import TextDelta, ToolCallRequest
+
+    checklist = Checklist(
+        kind="preflight",
+        name="Preflight",
+        items=[ChecklistItem(id="tires", section="Landing gear.", prompt="Tires look good?", readback=False)],
+    )
+    aircraft = {
+        "tail": "N123AB",
+        "type": "Cessna 172S Skyhawk",
+        "airworthiness": {"status": "airworthy", "annual_due": "2027-03-14"},
+        "fuel": {"left_gal": 18.0, "right_gal": 17.5, "minimum_required_gal": 24},
+        "mel_deferrals": [],
+        "dispatch_blockers": [],
+    }
+    ctx = Ctx(tail="N123AB", aircraft=aircraft, checklist=checklist, awaiting_answer_for="tires")
+    deltas = PolicyBackend().decide("No, tires look good", ctx)
+    assert isinstance(deltas[0], TextDelta)
+    assert not isinstance(deltas[0], ToolCallRequest)
+    assert "good, or is there a defect" in deltas[0].text
+    assert checklist.answers == {}
+    assert ctx.awaiting_answer_for == "tires"
+
+    recorded = PolicyBackend().decide("Confirm tires, they look good", ctx)
+    assert isinstance(recorded[0], ToolCallRequest)
+    assert recorded[0].arguments["verdict"] == "pass"

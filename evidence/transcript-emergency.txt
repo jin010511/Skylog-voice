@@ -1,0 +1,5 @@
+
+caller: N123AB, I'm airborne and I smell smoke.
+  agent: Stop the checklist.If you are airborne, fly the aircraft first, and declare an emergency on one two one point five.If you are on the ground, shut down, evacuate, and call nine one one.I am paging the duty mechanic now and I will stay on the line.I've paged the duty mechanic and flagged this call.Stay on the line. 
+
+handoff: {"reason": "emergency", "transfer": true, "trigger": "smoke", "tail": null, "closing": "Connecting you to the duty mechanic."}

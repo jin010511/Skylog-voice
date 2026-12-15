@@ -8,3 +8,6 @@ var/
 *.db
 *.sqlite3
 .DS_Store
+
+# CI stays local: the GitHub App here may not create workflow files
+.github/workflows/

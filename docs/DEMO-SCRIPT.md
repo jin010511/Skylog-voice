@@ -7,9 +7,10 @@ phone-only shot with a small overlay of the log entry at the end.
 Prepare before recording:
 
 ```bash
-uvicorn app.main:app --port 8000
-ngrok http 8000                       # HTTPS URL for Twilio
-# Twilio number -> Voice webhook -> https://<host>/twiml/inbound (POST)
+# record against the deployed instance (docs/DEPLOY-NOW.md), not a laptop:
+#   https://<host>/healthz  must say ok:true and twilio_live:true
+#   Twilio number -> Voice webhook -> https://<host>/twiml/inbound (POST)
+# Local + ngrok also works for a one-off recording, but the free URL changes on restart.
 ```
 
 Reset the demo database so the discrepancy ID is D-1: `rm -f var/skylog.db`.
@@ -58,6 +59,15 @@ Then the read-back refusal — this is the moment that should be in the video:
 >
 > **Caller:** "Confirm fuel sump, both tanks clear, no water."
 
+Then five seconds that show it does not guess (optional but strong):
+
+> **Caller:** "No, tires look good."
+>
+> **SkyLog:** "I heard both a no and an okay, and I log exactly what you say. Landing gear. Tires
+> look good? Is it good, or is there a defect?"
+
+**On-screen text:** `A contradiction is asked again, never recorded as a failure.`
+
 **On-screen text:** `Critical items need a read-back — enforced in code.`
 
 ## 1:15–1:45 — A failure, an MEL, and an acknowledgement
@@ -104,7 +114,7 @@ show the critical scenario (below).
 
 > **Voiceover:** "Twilio Conversation Relay handles speech, turn-taking and interruptions. Our
 > FastAPI agent runs a tool loop over the aircraft, MEL and log, with guardrails in code. If the
-> LLM times out, a deterministic policy keeps the call working. 147 tests, no Twilio account
+> LLM times out, a deterministic policy keeps the call working. 154 tests, no Twilio account
 > needed."
 
 **On-screen:** `github.com/[you]/skylog-voice` · `MIT` · `/metrics` first-token latency.
@@ -122,6 +132,7 @@ show the critical scenario (below).
 - [ ] At least one interruption shown live (talk over the agent; it stops)
 - [ ] One read-back refusal, one MEL acknowledgement
 - [ ] The SQLite row / SMS proving the write-up exists
+- [ ] One contradictory answer ("no, tires look good") gets a clarifying question, not a verdict
 - [ ] 3:00 hard limit; cut dead air, no loading screens
 - [ ] No copyrighted music, no third-party trademarks in frame
 - [ ] Upload to YouTube as **Public**, title "SkyLog Voice — hands-free preflight hotline (Twilio

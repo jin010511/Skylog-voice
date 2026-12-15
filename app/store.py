@@ -121,6 +121,19 @@ class Store:
             ).fetchone()
         return dict(row) if row else None
 
+    def list_calls(self, limit: int = 8) -> list[dict[str, Any]]:
+        """Most recent calls first, with the counts the landing page shows."""
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT c.*, "
+                " (SELECT COUNT(*) FROM discrepancies d WHERE d.session_id=c.session_id) AS discrepancies,"
+                " (SELECT COUNT(*) FROM notifications n WHERE n.session_id=c.session_id) AS notifications,"
+                " (SELECT COUNT(*) FROM turns t WHERE t.session_id=c.session_id AND t.role='caller') AS answers"
+                " FROM calls c ORDER BY c.started_at DESC LIMIT ?",
+                (int(limit),),
+            ).fetchall()
+        return [dict(row) for row in rows]
+
     # -- turns ----------------------------------------------------------
     def add_turn(
         self, session_id: str, role: str, text: str, meta: dict[str, Any] | None = None

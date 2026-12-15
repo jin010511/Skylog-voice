@@ -41,6 +41,21 @@ FAIL_PHRASES = (
 
 ACK_PHRASES = ("acknowledged", "acknowledge", "confirm", "confirmed", "understood", "roger", "copy")
 
+# A caller who opens with "no" and then says something positive is contradicting
+# themselves ("no, tires look good"). Guessing either way is wrong: "no" against
+# "are the gauges above minimum?" is a real failure, while "no" against "any
+# defects?" is a pass. These answers are asked again instead of recorded.
+POSITIVE_WORDS = (
+    "fine", "good", "okay", "ok", "all set", "works", "working", "no problem",
+    "looks great", "perfect", "checked", "clear",
+)
+DEFECT_WORDS = (
+    "crack", "broken", "leak", "bald", "flat", "water", "sediment", "binding",
+    "damage", "low", "inop", "missing", "stuck", "fail", "worn", "out of",
+    "not working", "no good",
+)
+NEG_OPENING_RE = re.compile(r"^\s*(no|nope|not)\b")
+
 
 def extract_tail(text: str) -> str | None:
     if not text:
@@ -67,6 +82,15 @@ def extract_tail(text: str) -> str | None:
     return max(matches, key=len)
 
 
+def is_contradiction(lowered: str) -> bool:
+    """True for "no, ..." plus a positive word and no defect word (unclear answer)."""
+    if not NEG_OPENING_RE.search(lowered):
+        return False
+    if any(word in lowered for word in DEFECT_WORDS):
+        return False
+    return any(word in lowered for word in POSITIVE_WORDS)
+
+
 def parse_verdict(text: str) -> str | None:
     lowered = (text or "").lower().strip()
     if not lowered:
@@ -79,6 +103,8 @@ def parse_verdict(text: str) -> str | None:
         return "pass"
     if any(phrase in lowered for phrase in ("unable", "can't check", "cannot check", "not able")):
         return "unable"
+    if is_contradiction(lowered):
+        return "unclear"
     if any(phrase == lowered or phrase in lowered for phrase in PASS_PHRASES):
         # "no" inside "no damage" was already matched as a pass phrase above.
         if re.search(r"\bnot\b|\bno\b,", lowered) and not any(
@@ -239,6 +265,15 @@ class PolicyBackend:
             return [TextDelta(self._ask_item(item))]
 
         verdict = parse_verdict(user)
+        if verdict == "unclear":
+            # Do not guess from a contradictory answer: ask once, in the item's own words.
+            ctx.awaiting_answer_for = item.id
+            return [
+                TextDelta(
+                    f"I heard both a no and an okay, and I log exactly what you say. "
+                    f"{item.section}. {item.prompt} Is it good, or is there a defect?"
+                )
+            ]
         if verdict is None:
             verdict = _numeric_verdict(item.id, user)
         if verdict is None:

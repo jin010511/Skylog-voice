@@ -74,9 +74,11 @@ nudge and then a clean hang-up, and a dropped WebSocket reconnects and replays t
 
 - **Speech-first safety.** A "yes" is not a read-back. We moved the check into the tool, so even a
   prompt regression cannot record a critical item without the caller's own confirmation words.
-- **Ambiguous callers.** "No, tires look good" contains a "no" and a pass. The policy handles
-  negated bad news ("no leaks"), numeric answers ("seven quarts"), phonetic tails ("november one
-  two three alpha bravo"), and DTMF.
+- **Ambiguous callers.** "No, tires look good" contains a "no" and a pass, so the policy does not
+  guess: it says what it heard and asks the caller to pick one, and only then records. A defect
+  word still decides on its own ("no, the landing light is out" is a failure), as do negated bad
+  news ("no leaks"), numbers ("seven quarts"), phonetic tails ("november one two three alpha
+  bravo") and DTMF.
 - **Turn-taking.** Twilio sends `prompt` only after the caller speaks, so silence is our problem:
   a watchdog nudges once and then closes the call with a handoff.
 - **Latency versus guardrails.** Sanitising a full reply before speaking it adds a second. We

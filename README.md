@@ -61,6 +61,8 @@ SkyLog (FastAPI)
 - **Inbound**: `<Connect action="/twiml/action"><ConversationRelay url="wss://…/ws" …>` with
   `dtmfDetection`, `interruptible="any"`, `applicationReconnect="true"` and hints seeded with
   N-numbers and MEL vocabulary so Deepgram recognises "sump" and "squawk".
+- **Landing page**: `GET /` is the judge's first screen — the number, the four steps, the safety
+  rules, and this instance's recent calls read from SQLite.
 - **Tools**: every answer that changes the record goes through a tool. `record_checklist_item`
   rejects a critical "pass" unless the caller's own words contain a read-back. `create_discrepancy`
   rejects an MEL deferral until the dispatch condition has been acknowledged.
@@ -74,12 +76,20 @@ SkyLog (FastAPI)
   `turn.total_ms`, `tool.*`, `ws.interrupt`) and exposed at `/metrics`. See
   [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the measured offline numbers.
 
+## Deploy and test
+
+- `docs/DEPLOY-NOW.md` — Render blueprint, the env vars, and the one setting (keep-awake) that
+  decides whether a judge's call answers.
+- `docs/TESTING.md` — the two-minute test: what to say on the phone, or the same call over the
+  WebSocket with no account at all.
+- `docs/architecture.png` — the call path as one picture (`tools/make_diagrams.py` rebuilds it).
+
 ## Run it in two minutes (no Twilio account, no API key)
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
-python -m pytest -q                      # 147 tests
+python -m pytest -q                      # 154 tests
 python tools/simulate_call.py            # a full call over the real WebSocket protocol
 ```
 
@@ -115,7 +125,7 @@ Deploy notes and the exact Twilio Console clicks are in
 ## Tests
 
 ```
-147 passed in 0.60s
+154 passed in 0.60s
 ```
 
 The suite runs without network access, Twilio credentials or an LLM key:
@@ -134,12 +144,13 @@ The suite runs without network access, Twilio credentials or an LLM key:
 | `tests/test_api.py` | webhooks, signature rejection, outbound trigger, metrics |
 | `tests/test_simulation.py` | four end-to-end calls over a real WebSocket |
 | `tests/test_latency.py` | first-token metrics and percentiles |
+| `tests/test_landing.py` | judge-facing page: number, safety promises, real audit trail |
 
 ## What is verified, and what is not
 
 **Verified locally (this repository, offline):** protocol handling, TwiML, signatures, the tool
 and checklist logic, guardrails, the LLM adapters against recorded SSE streams, and four
-end-to-end simulated calls. All 147 tests pass.
+end-to-end simulated calls. All 154 tests pass.
 
 **Not verified here (needs a Twilio account and a public host):** an actual PSTN call, real
 Conversation Relay STT/TTS behaviour and barge-in timing on a handset, real SMS delivery, and a
